@@ -1251,6 +1251,9 @@
         let currentLoadStep = 60;
         let currentLoadLimit = 60;
 
+        // ★★★ 新增：用于取消旧图片加载的 AbortController ★★★
+        let currentAbortController = null;
+
         const grid = document.getElementById('productGrid');
         const categoryTitle = document.getElementById('categoryTitle');
         const serviceInfo = document.getElementById('serviceInfo');
@@ -1362,11 +1365,25 @@
             }
         }
 
-        // ========================= 核心渲染（支持分批加载） =========================
+        // ========================= 核心渲染（支持分批加载 + 取消旧请求） =========================
         function renderProducts(categoryKey, shouldScroll, isLoadMore = false) {
+            // ★★★ 切换分类时，取消所有正在进行的图片加载 ★★★
+            if (currentAbortController) {
+                currentAbortController.abort();
+                console.log('🛑 已取消旧分类的图片加载');
+            }
+            // 创建新的 AbortController
+            currentAbortController = new AbortController();
+
+            // ★★★ 如果不是“加载更多”，清空网格并显示加载提示 ★★★
+            if (!isLoadMore) {
+                grid.innerHTML = '<div style="text-align:center;padding:60px 0;color:#888;font-size:18px;">⏳ 加载中...</div>';
+            }
+
             let products = [];
             let title = '';
 
+            // ===== 获取 products 逻辑 =====
             if (categoryKey === 'all') {
                 const hiddenKeys = getHiddenCategoryKeys();
                 products = allProducts.filter(p => {
@@ -1458,7 +1475,7 @@
                 return;
             }
 
-            // ★★★ 分批加载核心逻辑 ★★★
+            // ★★★ 如果是切换分类（不是加载更多），重置加载计数 ★★★
             if (!isLoadMore) {
                 currentLoadLimit = currentLoadStep;
             } else {
@@ -1469,7 +1486,7 @@
             let hasMore = products.length > currentLoadLimit;
 
             let html = '';
-            displayProducts.forEach((p) => {
+            displayProducts.forEach((p, index) => {
                 const mainImg = p.images[0];
                 const thumbs = p.images.slice(1);
                 const thumbsHtml = thumbs.length > 0 ? `
@@ -1483,12 +1500,21 @@
                     </div>
                 ` : '';
 
+                // ★★★ 首屏前12张图片优先加载 ★★★
+                const fetchPriority = index < 12 ? 'high' : 'low';
+
                 html += `
                     <div class="product-item" data-images='${JSON.stringify(p.images)}' data-current-index="0">
                         <div class="image-container">
                             <button class="arrow-btn left-arrow" onclick="changeProductImage(this, -1)">❮</button>
                             <div class="main-image">
-                                <img loading="lazy" src="${mainImg}" alt="${p.model}" />
+                                <img 
+                                    loading="lazy" 
+                                    src="${mainImg}" 
+                                    alt="${p.model}"
+                                    fetchpriority="${fetchPriority}"
+                                    decoding="async"
+                                />
                             </div>
                             <button class="arrow-btn right-arrow" onclick="changeProductImage(this, 1)">❯</button>
                         </div>
@@ -1531,6 +1557,7 @@
                 }
             }
 
+            // 绑定鼠标悬停/点击事件
             document.querySelectorAll('.product-item').forEach(item => {
                 const mainImg = item.querySelector('.main-image img');
                 const thumbs = item.querySelectorAll('.thumb');
@@ -1578,6 +1605,17 @@
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
             if (element) element.classList.add('active');
             currentCategory = categoryKey;
+
+            // ★★★ 新增：切换分类时，滚动到产品列表顶部 ★★★
+            const productDisplay = document.getElementById('productDisplay');
+            if (productDisplay) {
+                productDisplay.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            // ★★★ 新增：重置分批加载步数（回到 60 张） ★★★
+            currentLoadStep = 60;
+            currentLoadLimit = 60;
+
             renderProducts(categoryKey, true);
         }
 
