@@ -230,7 +230,7 @@
             max-height: 80vh;
             overflow-y: auto;
             position: sticky;
-            top: 160px; /* 随 logo 放大调整 */
+            top: 160px;
         }
         .product-nav h3 {
             font-size: 22px;
@@ -610,7 +610,6 @@
             .nav-links a:last-child { border-bottom: none; }
             .nav-links a::after { display: none; }
             .breadcrumb { font-size: 12px; padding: 0 16px; }
-            /* ★★★ 核心修改：移动端产品页面，内容优先显示在顶部，导航栏在下面 ★★★ */
             .products-wrapper { flex-direction: column-reverse; padding: 0 16px; margin-top: 20px; }
             .product-nav { flex: 1 1 auto; position: relative; top: 0; max-height: none; padding: 18px 16px; border-radius: 20px; margin-top: 20px; }
             .product-nav h3 { font-size: 20px; }
@@ -681,7 +680,7 @@
 
     <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol>
-            <li><a href="https://www.skmeioriginal.com/">Home</a></li>
+            <li><a href="/">Home</a></li>
             <li>›</li>
             <li>Products</li>
         </ol>
@@ -802,7 +801,7 @@
         </div>
     </div>
 
-    <div class="footer-bottom">&copy; 2026 <a href="#">SKMEI Brand</a> — All rights reserved.</div>
+    <div class="footer-bottom">&copy; 2026 <a href="/">SKMEI Brand</a> — All rights reserved.</div>
 
     <div class="modal-overlay" id="imageModal" onclick="closeModal(event)">
         <div class="modal-content" onclick="event.stopPropagation();">

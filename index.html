@@ -367,12 +367,11 @@
             margin-bottom: 12px;
             display: inline-block;
             background: #f8f9fa;
-            padding: 20px; /* ★★★ 稍微调大了外圈的填充，让图片更透气 ★★★ */
+            padding: 20px;
             border-radius: 50%;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
             transition: transform 0.3s;
         }
-        /* ★★★ 将 icon 容器里的图片大大放大 ★★★ */
         .card .icon img {
             width: 90px;
             height: 90px;
@@ -677,7 +676,6 @@
             .image-row { grid-template-columns: repeat(2, 1fr); gap: 20px; }
             .image-row img { height: 220px; }
             .contact-container { grid-template-columns: 1fr; gap: 30px; text-align: left; }
-            /* ★★★ 修正：取消名片图片在前，让它显示在文字下方 ★★★ */
             .contact-image { order: 0; }
             .contact-image img { max-width: 85%; margin: 0 auto; }
             .contact-section { padding: 40px 20px 30px; }
@@ -729,7 +727,7 @@
     </header>
 
     <!-- ★ 面包屑 -->
-    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="https://www.skmeioriginal.com/">Home</a></li><li>›</li><li>Watch Manufacturer</li></ol></nav>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li>›</li><li>Watch Manufacturer</li></ol></nav>
 
     <!-- ============================================================ Banner ============================================================ -->
     <section class="hero">
@@ -741,7 +739,6 @@
     <section class="services" id="services">
         <h2>Our Services</h2>
         <div class="card-grid">
-            <!-- ★★★ 图片已在 CSS 中放大 ★★★ -->
             <div class="card">
                 <div class="icon">
                     <img src="images_webp/about/warehouse4.webp" alt="Wholesale Service Icon" />
@@ -808,7 +805,7 @@
         </div>
     </div>
 
-    <div class="footer-bottom">&copy; 2026 <a href="#">SKMEI Brand</a> — All rights reserved.</div>
+    <div class="footer-bottom">&copy; 2026 <a href="/">SKMEI Brand</a> — All rights reserved.</div>
 
     <script>
         // ========================= 汉堡菜单 =========================
