@@ -623,12 +623,9 @@
                 align-items: center;
                 gap: 6px;
             }
+            /* 修改：隐藏汉堡菜单 */
             .hamburger {
-                display: flex;
-                order: 0;
-                flex-shrink: 0;
-                padding: 4px 6px;
-                margin-right: 8px;
+                display: none;
             }
             .top-left {
                 flex: 1;
@@ -669,37 +666,39 @@
                 width: auto;
                 max-width: 100px;
             }
+            /* 修改：将导航栏改为水平平铺显示 */
             .nav-links {
                 display: flex;
-                flex-direction: column;
-                gap: 6px;
+                flex-direction: row;
+                justify-content: center;
+                gap: 20px;
                 width: 100%;
-                max-height: 0;
-                overflow: hidden;
-                opacity: 0;
-                padding-top: 0;
-                transition: max-height 0.35s ease, opacity 0.3s ease, padding 0.3s;
+                max-height: none;
+                overflow: visible;
+                opacity: 1;
+                padding-top: 8px;
+                transition: none;
                 order: 4;
                 flex-basis: 100%;
                 border-top: 1px solid rgba(0, 0, 0, 0.05);
                 margin-top: 6px;
             }
             .nav-links.open {
-                max-height: 400px;
+                max-height: none;
                 opacity: 1;
-                padding-top: 12px;
+                padding-top: 8px;
             }
             .nav-links a {
                 font-size: 16px;
                 text-align: center;
-                padding: 8px 0;
-                border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+                padding: 4px 0;
+                border-bottom: none; /* 移除底边框 */
             }
             .nav-links a:last-child {
                 border-bottom: none;
             }
             .nav-links a::after {
-                display: none;
+                display: block; /* 恢复下划线动画 */
             }
             .breadcrumb {
                 font-size: 12px;
