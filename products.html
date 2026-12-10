@@ -1283,7 +1283,7 @@
             productData[key].forEach(p => {
                 const prefix = newProductImagePrefix[p.model];
                 if (prefix) {
-                    p.images = [1, 2, 3, 4].map(k => `${prefix}-${k}.webp`);
+                    p.images = (p.model === 'SKMEI 2757' ? [1, 2, 3] : [1, 2, 3, 4]).map(k => `${prefix}-${k}.webp`);
                 }
             });
         });
