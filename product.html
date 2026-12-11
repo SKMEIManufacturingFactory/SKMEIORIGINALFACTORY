@@ -210,36 +210,51 @@
         '. Supports custom logo printing, dial design, strap colour and gift-box packaging. In-stock orders start at 20 pcs; custom production runs from 200 pcs per colour.';
 
     /* ---------- spec table ---------- */
-    var rows = [
-        ['Model', spec.model || model],
-        ['Category', catLabel],
-        ['Case material', spec.case],
-        ['Dial size (case)', spec.size],
-        ['Case thickness', spec.thick],
-        ['Strap material', spec.band || strap],
-        ['Strap width', spec.bandW],
-        ['Watch length', spec.length],
-        ['Weight', spec.weight],
-        ['Movement', movement],
-        ['Crystal', spec.crystal],
-        ['Water resistance', spec.wr],
-        ['Functions', spec.func],
-        ['Colours available', spec.colors ? spec.colors + ' colourways' : null]
-    ];
-    var html = '';
-    var missing = 0;
-    rows.forEach(function (r) {
-        if (!r[1]) { missing++; return; }
-        html += '<tr><th>' + r[0] + '</th><td>' + r[1] + '</td></tr>';
-    });
-    document.getElementById('specBody').innerHTML = html;
+    // 表壳尺寸：优先 size（宽×长），否则由 caseW / caseL 组合
+    var caseSize = spec.size;
+    if (!caseSize && (spec.caseW || spec.caseL)) {
+        caseSize = [spec.caseW, spec.caseL].filter(Boolean).join(" \u00d7 ");
+    }
+    // 表带尺寸：表带宽度 × 手表总长
+    var bandSize = spec.bandSize;
+    if (!bandSize && (spec.bandW || spec.length)) {
+        bandSize = [spec.bandW, spec.length].filter(Boolean).join(" \u00d7 ");
+    }
 
-    var noteEl = document.getElementById('specNote');
-    if (missing) {
-        noteEl.innerHTML = 'Some measurements for this reference are confirmed per order. ' +
-            '<a href="' + U.waLink(model) + '" target="_blank" rel="noopener">Ask for the full spec sheet</a> and we will send the parameter sheet together with the price.';
+    var rows = [
+        ["Model", spec.model || String(model).replace(/^SKMEI\s*/i, "")],
+        ["Case size", caseSize],
+        ["Case thickness", spec.thick],
+        ["Case material", spec.case],
+        ["Strap size", bandSize],
+        ["Strap material", spec.band || U.bandMaterialOf(product) || strap],
+        ["Weight", spec.weight],
+        ["Movement", movement],
+        ["Crystal", spec.crystal],
+        ["Water resistance", spec.wr],
+        ["Functions", spec.func],
+        ["Buckle", spec.buckle],
+        ["Colours available", spec.colors ? spec.colors + " colourways" : null]
+    ];
+
+    var html = "";
+    var pending = [];
+    rows.forEach(function (r) {
+        if (r[1]) {
+            html += "<tr><th>" + r[0] + "</th><td>" + r[1] + "</td></tr>";
+        } else {
+            pending.push(r[0]);
+            html += "<tr><th>" + r[0] + '</th><td class="pending">On request</td></tr>';
+        }
+    });
+    document.getElementById("specBody").innerHTML = html;
+
+    var noteEl = document.getElementById("specNote");
+    if (pending.length) {
+        noteEl.innerHTML = "Pending confirmation: " + pending.join(", ") +
+            '. <a href="' + U.waLink(model) + '" target="_blank" rel="noopener">Ask for the full spec sheet</a> \u2014 we confirm these values with the factory before quoting.';
     } else {
-        noteEl.innerHTML = 'Specifications taken from the factory parameter sheet for this model.';
+        noteEl.innerHTML = "Specifications taken from the factory parameter sheet for this model.";
     }
 
     /* ---------- gallery ---------- */
@@ -340,10 +355,10 @@
 
     /* ---------- structured data ---------- */
     var props = [
-        ['Case material', spec.case], ['Dial size', spec.size], ['Case thickness', spec.thick],
-        ['Strap material', spec.band || strap], ['Strap width', spec.bandW], ['Weight', spec.weight],
+        ['Case size', caseSize], ['Case thickness', spec.thick], ['Case material', spec.case],
+        ['Strap size', bandSize], ['Strap material', spec.band || U.bandMaterialOf(product) || strap], ['Weight', spec.weight],
         ['Movement', movement], ['Crystal', spec.crystal], ['Water resistance', spec.wr],
-        ['Functions', spec.func]
+        ['Functions', spec.func], ['Buckle', spec.buckle]
     ].filter(function (p) { return p[1]; }).map(function (p) {
         return { '@type': 'PropertyValue', name: p[0], value: String(p[1]) };
     });
