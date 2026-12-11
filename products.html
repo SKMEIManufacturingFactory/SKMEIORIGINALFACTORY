@@ -656,6 +656,81 @@
             .product-item .arrow-btn { width: 18px; height: 18px; font-size: 10px; }
             .custom-image-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
         }
+
+        /* ========== 产品页优化 v2：搜索排序工具条 / 卡片信息 / 询盘按钮 ========== */
+        .pt-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            justify-content: space-between;
+            background: #fff;
+            border: 1px solid rgba(0,0,0,0.06);
+            border-radius: 14px;
+            padding: 12px 16px;
+            margin: 0 0 22px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+        .pt-search-wrap { position: relative; flex: 1 1 280px; min-width: 200px; }
+        .pt-search-wrap .pt-search-icon {
+            position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+            font-size: 15px; opacity: .45; pointer-events: none; line-height: 1;
+        }
+        #productSearch {
+            width: 100%; padding: 10px 34px 10px 36px;
+            border: 1px solid #dfe4ea; border-radius: 10px;
+            font-size: 15px; color: #1a2a3a; background: #fbfcfd;
+            outline: none; transition: border-color .2s, box-shadow .2s;
+        }
+        #productSearch:focus { border-color: #d4a017; box-shadow: 0 0 0 3px rgba(212,160,23,.12); background: #fff; }
+        #productSearchClear {
+            position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+            border: none; background: transparent; color: #98a5b3; font-size: 16px;
+            cursor: pointer; padding: 4px 6px; display: none; line-height: 1;
+        }
+        .pt-toolbar-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .pt-count { font-size: 14px; color: #6b7a8d; white-space: nowrap; }
+        .pt-count strong { color: #1a2a3a; }
+        #productSort {
+            padding: 9px 12px; border: 1px solid #dfe4ea; border-radius: 10px;
+            font-size: 14px; color: #1a2a3a; background: #fbfcfd; cursor: pointer;
+        }
+        #productSort:focus { border-color: #d4a017; outline: none; }
+
+        .product-item .main-image img { object-fit: contain; background: #f8f9fb; }
+        .product-item .product-name { padding-bottom: 6px; }
+        .product-item .product-meta {
+            display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+            padding: 0 10px 10px; background: #fff;
+        }
+        .product-item .product-meta span {
+            font-size: 11px; line-height: 1; padding: 5px 8px; border-radius: 999px;
+            background: #f4f6f9; color: #5b6b7c; white-space: nowrap;
+        }
+        .product-item .card-actions { padding: 0 10px 12px; background: #fff; }
+        .product-item .btn-inquire {
+            width: 100%; display: block; border: none; cursor: pointer;
+            padding: 9px 10px; border-radius: 10px;
+            background: linear-gradient(135deg, #d4a017, #f1c40f);
+            color: #1a2a3a; font-size: 13px; font-weight: 600; letter-spacing: .2px;
+            transition: filter .2s, transform .2s;
+        }
+        .product-item .btn-inquire:hover { filter: brightness(1.06); transform: translateY(-1px); }
+        .product-item .btn-inquire .label-short { display: none; }
+        .pt-empty { text-align: center; color: #7f8c8d; font-size: 16px; padding: 50px 10px; display: none; }
+        .pt-load-status { text-align: center; color: #8a99a8; font-size: 13px; padding: 18px 0 6px; }
+        @media (max-width: 600px) {
+            .pt-toolbar { padding: 10px 12px; gap: 10px; }
+            .pt-toolbar-right { width: 100%; justify-content: space-between; }
+            .pt-count { font-size: 13px; }
+            #productSort { flex: 1 1 auto; }
+            .product-item .product-meta { padding: 0 8px 8px; gap: 4px; }
+            .product-item .product-meta span { font-size: 10px; padding: 4px 6px; }
+            .product-item .card-actions { padding: 0 8px 10px; }
+            .product-item .btn-inquire { font-size: 12px; padding: 8px 6px; }
+            .product-item .btn-inquire .label-full { display: none; }
+            .product-item .btn-inquire .label-short { display: inline; }
+        }
     </style>
 </head>
 <body>
@@ -700,7 +775,7 @@
                         <span class="toggle-icon" onclick="toggleChildren(event, this)">▼</span> Men's Quartz Watches
                     </div>
                     <ul class="nav-children" id="children-men-quartz">
-                        <li><div class="nav-item" data-category="men-quartz-ss" onclick="filterProducts('men-quartz-ss', this, event)">Stainless Steel Band</div></li>
+                        <li><div class="nav-item" data-category="men-quartz-ss" onclick="filterProducts('men-quartz-ss', this, event)">Stainless Steel Strap</div></li>
                         <li><div class="nav-item" data-category="men-quartz-leather" onclick="filterProducts('men-quartz-leather', this, event)">Leather Strap</div></li>
                         <li><div class="nav-item" data-category="men-quartz-silicone" onclick="filterProducts('men-quartz-silicone', this, event)">Silicone Strap</div></li>
                         <li><div class="nav-item" data-category="men-quartz-nylon" onclick="filterProducts('men-quartz-nylon', this, event)">Nylon Strap</div></li>
@@ -712,7 +787,7 @@
                         <span class="toggle-icon" onclick="toggleChildren(event, this)">▼</span> Women's Quartz Watches
                     </div>
                     <ul class="nav-children" id="children-women-quartz">
-                        <li><div class="nav-item" data-category="women-quartz-ss" onclick="filterProducts('women-quartz-ss', this, event)">Stainless Steel Band</div></li>
+                        <li><div class="nav-item" data-category="women-quartz-ss" onclick="filterProducts('women-quartz-ss', this, event)">Stainless Steel Strap</div></li>
                         <li><div class="nav-item" data-category="women-quartz-leather" onclick="filterProducts('women-quartz-leather', this, event)">Leather Strap</div></li>
                         <li><div class="nav-item" data-category="women-quartz-silicone" onclick="filterProducts('women-quartz-silicone', this, event)">Silicone Strap</div></li>
                         <li><div class="nav-item" data-category="women-quartz-pu" onclick="filterProducts('women-quartz-pu', this, event)">PU Strap</div></li>
@@ -723,7 +798,7 @@
                         <span class="toggle-icon" onclick="toggleChildren(event, this)">▼</span> Digital Watches
                     </div>
                     <ul class="nav-children" id="children-digital">
-                        <li><div class="nav-item" data-category="digital-ss" onclick="filterProducts('digital-ss', this, event)">Stainless Steel Band</div></li>
+                        <li><div class="nav-item" data-category="digital-ss" onclick="filterProducts('digital-ss', this, event)">Stainless Steel Strap</div></li>
                         <li><div class="nav-item" data-category="digital-leather" onclick="filterProducts('digital-leather', this, event)">Leather Strap</div></li>
                         <li><div class="nav-item" data-category="digital-silicone" onclick="filterProducts('digital-silicone', this, event)">Silicone Strap</div></li>
                         <li><div class="nav-item" data-category="digital-pu" onclick="filterProducts('digital-pu', this, event)">PU Strap</div></li>
@@ -731,10 +806,10 @@
                 </li>
                 <li>
                     <div class="nav-item" data-category="dual-movement" onclick="filterProducts('dual-movement', this, event)">
-                        <span class="toggle-icon" onclick="toggleChildren(event, this)">▼</span> Dual-movement Watches
+                        <span class="toggle-icon" onclick="toggleChildren(event, this)">▼</span> Analog Sport Watch
                     </div>
                     <ul class="nav-children" id="children-dual-movement">
-                        <li><div class="nav-item" data-category="dual-movement-ss" onclick="filterProducts('dual-movement-ss', this, event)">Stainless Steel Band</div></li>
+                        <li><div class="nav-item" data-category="dual-movement-ss" onclick="filterProducts('dual-movement-ss', this, event)">Stainless Steel Strap</div></li>
                         <li><div class="nav-item" data-category="dual-movement-leather" onclick="filterProducts('dual-movement-leather', this, event)">Leather Strap</div></li>
                         <li><div class="nav-item" data-category="dual-movement-silicone" onclick="filterProducts('dual-movement-silicone', this, event)">Silicone Strap</div></li>
                         <li><div class="nav-item" data-category="dual-movement-pu" onclick="filterProducts('dual-movement-pu', this, event)">PU Strap</div></li>
@@ -801,7 +876,27 @@
                 <span>The product images on this page are for reference only. For a complete catalog, please contact us via <strong>WhatsApp</strong> or <strong>WeChat</strong>.</span>
             </div>
             <div class="product-grid-title" id="categoryTitle">All Types</div>
+
+            <div class="pt-toolbar">
+                <div class="pt-search-wrap">
+                    <span class="pt-search-icon">🔍</span>
+                    <input id="productSearch" type="text" autocomplete="off" spellcheck="false"
+                           placeholder="Search model — e.g. 2711, 9403, M035" aria-label="Search by model number" />
+                    <button id="productSearchClear" type="button" aria-label="Clear search">✕</button>
+                </div>
+                <div class="pt-toolbar-right">
+                    <span class="pt-count" id="productCount"></span>
+                    <select id="productSort" aria-label="Sort products">
+                        <option value="newest">Newest first</option>
+                        <option value="model-asc">Model A → Z</option>
+                        <option value="model-desc">Model Z → A</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="pt-empty" id="productEmpty"></div>
             <div class="product-grid" id="productGrid"></div>
+            <div class="pt-load-status" id="loadStatus"></div>
         </div>
     </div>
 
@@ -1334,8 +1429,145 @@
             });
         }
 
+        // ========================= 产品页优化 v2：型号元信息 / 搜索排序 / 询盘 =========================
+        const WHATSAPP_NUMBER = '8618022868694'; // +86 18022868694
+
+        // 型号 → 所属分类（取首次出现的分类，用于推导表带/机芯标签）
+        const modelToCategory = {};
+        Object.keys(productData).forEach(key => {
+            productData[key].forEach(p => {
+                if (!modelToCategory[p.model]) modelToCategory[p.model] = key;
+            });
+        });
+
+        const STRAP_BY_SUFFIX = {
+            ss: 'Stainless Steel Strap',
+            leather: 'Leather Strap',
+            silicone: 'Silicone Strap',
+            pu: 'PU Strap',
+            nylon: 'Nylon Strap'
+        };
+
+        function strapLabelOf(model) {
+            const cat = modelToCategory[model] || '';
+            const suffix = cat.split('-').pop();
+            if (STRAP_BY_SUFFIX[suffix]) return STRAP_BY_SUFFIX[suffix];
+            if (cat === 'stainless') return 'Stainless Steel Strap';
+            return '';
+        }
+
+        function movementLabelOf(model) {
+            const cat = modelToCategory[model] || '';
+            if (cat.indexOf('quartz') !== -1) return 'Quartz';
+            if (cat.indexOf('dual-movement') === 0) return 'Analog Sport';
+            if (cat.indexOf('multi-function') === 0) return 'Multi-function';
+            if (cat.indexOf('digital') === 0) return 'Digital';
+            if (cat === 'Mechanical') return 'Mechanical';
+            if (cat === 'kids') return 'Quartz';
+            return '';
+        }
+
+        function metaChipsHtml(model) {
+            const chips = [];
+            const strap = strapLabelOf(model);
+            const movement = movementLabelOf(model);
+            if (strap) chips.push(strap);
+            if (movement) chips.push(movement);
+            if (modelToCategory[model] === 'Box') chips.push('Packaging');
+            if (!chips.length) return '';
+            return `<div class="product-meta">${chips.map(t => `<span>${t}</span>`).join('')}</div>`;
+        }
+
+        function waLinkOf(model) {
+            const text = `Hello SKMEI, I am interested in ${model}. Please send me the price, MOQ and available colors.`;
+            return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+        }
+
+        // 排序：newest（默认，上架时间新到旧）/ 型号 A-Z、Z-A
+        function sortProducts(list, mode) {
+            if (mode === 'model-asc' || mode === 'model-desc') {
+                const dir = mode === 'model-asc' ? 1 : -1;
+                return list.slice().sort((a, b) => {
+                    const na = parseInt(String(a.model).replace(/\D/g, ''), 10) || 0;
+                    const nb = parseInt(String(b.model).replace(/\D/g, ''), 10) || 0;
+                    if (na !== nb) return (na - nb) * dir;
+                    return String(a.model).localeCompare(String(b.model)) * dir;
+                });
+            }
+            return sortByNewest(list);
+        }
+
+        function normalizeQuery(q) {
+            return String(q || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        function buildCategoryUrl(cat) {
+            const url = new URL(window.location.href);
+            url.hash = '';
+            url.search = '';
+            if (cat && cat !== 'all') url.searchParams.set('category', cat);
+            if (currentService) url.searchParams.set('service', currentService);
+            return url.toString();
+        }
+
+        function absoluteAssetUrl(path) {
+            if (!path) return '';
+            if (/^https?:\/\//i.test(path)) return path;
+            return `https://www.skmeioriginal.com/${String(path).replace(/^\.?\//, '')}`;
+        }
+
+        // 结构化数据：当前列表的 ItemList（最多 60 条，避免页面体积膨胀）
+        function updateListSchema(items, listTitle) {
+            let el = document.getElementById('productListSchema');
+            if (!el) {
+                el = document.createElement('script');
+                el.type = 'application/ld+json';
+                el.id = 'productListSchema';
+                document.head.appendChild(el);
+            }
+            const list = items.slice(0, 60).map((p, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                item: {
+                    '@type': 'Product',
+                    name: p.model,
+                    image: absoluteAssetUrl(p.images[0]),
+                    brand: { '@type': 'Brand', name: 'SKMEI' },
+                    category: strapLabelOf(p.model) || 'Watches'
+                }
+            }));
+            el.textContent = JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'ItemList',
+                name: `SKMEI ${listTitle}`,
+                numberOfItems: items.length,
+                itemListElement: list
+            });
+        }
+
+        // 分类级 title / description / canonical（搜索状态下不改，避免参数页被收录）
+        function updatePageMeta(listTitle, total) {
+            const pageTitle = `${listTitle} — ${total} Models | SKMEI OEM & ODM Watch Factory`;
+            document.title = pageTitle;
+
+            const desc = `Browse ${total} SKMEI ${listTitle} models. Factory-direct OEM/ODM watches with custom logo, dial, strap and packaging support since 2009.`;
+            const descEl = document.querySelector('meta[name="description"]');
+            if (descEl) descEl.setAttribute('content', desc);
+
+            const canonical = document.querySelector('link[rel="canonical"]');
+            if (canonical) canonical.setAttribute('href', buildCategoryUrl(currentCategory));
+
+            const ogTitle = document.querySelector('meta[property="og:title"]');
+            if (ogTitle) ogTitle.setAttribute('content', pageTitle);
+            const ogDesc = document.querySelector('meta[property="og:description"]');
+            if (ogDesc) ogDesc.setAttribute('content', desc);
+        }
+
         let currentCategory = 'all';
         let currentService = null;
+        let currentSort = 'newest';
+        let currentQuery = '';
+        let autoLoadObserver = null;
 
         // ========================= 分批加载全局变量 =========================
         let currentLoadStep = 60;
@@ -1355,6 +1587,11 @@
         const customImageGallery = document.getElementById('customImageGallery');
         const modal = document.getElementById('imageModal');
         const modalImg = document.getElementById('modalImage');
+        const productCountEl = document.getElementById('productCount');
+        const productEmptyEl = document.getElementById('productEmpty');
+        const loadStatusEl = document.getElementById('loadStatus');
+        const searchInputEl = document.getElementById('productSearch');
+        const sortSelectEl = document.getElementById('productSort');
 
         function isCategoryFiltered(categoryKey) {
             if (!currentService) return false;
@@ -1419,6 +1656,35 @@
             document.body.style.overflow = '';
         }
 
+        // 灯箱：键盘左右键 / Esc，手机左右滑动
+        document.addEventListener('keydown', function (e) {
+            const overlay = document.getElementById('imageModal');
+            if (!overlay || !overlay.classList.contains('active')) return;
+            if (e.key === 'Escape') closeModal();
+            else if (e.key === 'ArrowLeft') changeModalImage(-1);
+            else if (e.key === 'ArrowRight') changeModalImage(1);
+        });
+
+        (function bindModalSwipe() {
+            const overlay = document.getElementById('imageModal');
+            if (!overlay) return;
+            let startX = 0;
+            let startY = 0;
+            overlay.addEventListener('touchstart', function (e) {
+                if (!e.touches || !e.touches.length) return;
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+            }, { passive: true });
+            overlay.addEventListener('touchend', function (e) {
+                if (!e.changedTouches || !e.changedTouches.length) return;
+                const dx = e.changedTouches[0].clientX - startX;
+                const dy = e.changedTouches[0].clientY - startY;
+                if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+                    changeModalImage(dx < 0 ? 1 : -1);
+                }
+            }, { passive: true });
+        })();
+
         // ========================= 产品卡片翻动 =========================
         function changeProductImage(btn, direction) {
             const productItem = btn.closest('.product-item');
@@ -1435,7 +1701,8 @@
             productItem.dataset.currentIndex = currentIndex;
             const thumbs = productItem.querySelectorAll('.thumb');
             thumbs.forEach((thumb, idx) => {
-                if (idx === currentIndex) thumb.classList.add('active');
+                // 缩略图第 0 张对应 images[1]，因此索引需要 +1 对齐
+                if (idx + 1 === currentIndex) thumb.classList.add('active');
                 else thumb.classList.remove('active');
             });
         }
@@ -1470,6 +1737,16 @@
                 grid.innerHTML = '<div style="text-align:center;padding:60px 0;color:#888;font-size:18px;">⏳ 加载中...</div>';
             }
 
+            // 清理上一轮的自动加载哨兵与旧按钮，避免叠加触发
+            if (autoLoadObserver) {
+                autoLoadObserver.disconnect();
+                autoLoadObserver = null;
+            }
+            const oldSentinel = document.getElementById('loadMoreSentinel');
+            if (oldSentinel) oldSentinel.remove();
+            const oldBtnWrapper = document.getElementById('loadMoreBtnWrapper');
+            if (oldBtnWrapper) oldBtnWrapper.remove();
+
             let products = [];
             let title = '';
 
@@ -1494,7 +1771,7 @@
                 }
 
                 let parts = categoryKey.split('-');
-                if (categoryKey.startsWith('multi-function')) {
+                if (categoryKey.startsWith('multi-function') || categoryKey.startsWith('dual-movement')) {
                     const firstPart = parts[0] + '-' + parts[1];
                     const restParts = parts.slice(2);
                     parts = [firstPart, ...restParts];
@@ -1503,22 +1780,25 @@
                     'stainless': 'Stainless Steel',
                     'couple': 'Couple',
                     'multi-function': 'Multi-function',
-                    'dual-movement': 'Dual-movement',
+                    'dual-movement': 'Analog Sport Watch',
                     'digital': 'Digital',
+                    'men': "Men's",
+                    'women': "Women's",
+                    'quartz': 'Quartz',
                     'Mechanical': 'Mechanical',
                     'men-quartz': "Men's Quartz",
                     'women-quartz': "Women's Quartz",
                     'kids': 'Kids',
                     'prayer': 'Prayer',
-                    'digital-ss': 'Stainless Steel Band',
+                    'digital-ss': 'Stainless Steel Strap',
                     'digital-leather': 'Leather Strap',
                     'digital-silicone': 'Silicone Strap',
                     'digital-pu': 'PU Strap',
-                    'dual-movement-ss': 'Stainless Steel Band',
+                    'dual-movement-ss': 'Stainless Steel Strap',
                     'dual-movement-leather': 'Leather Strap',
                     'dual-movement-silicone': 'Silicone Strap',
                     'dual-movement-pu': 'PU Strap',
-                    'ss': 'Stainless Steel Band',
+                    'ss': 'Stainless Steel Strap',
                     'leather': 'Leather Strap',
                     'silicone': 'Silicone Strap',
                     'nylon': 'Nylon Strap',
@@ -1530,6 +1810,8 @@
                     'thermometer': 'Thermometer',
                 };
                 title = parts.map(p => map[p] || p).join(' / ');
+                // "Men's / Quartz / PU Strap" → "Men's Quartz / PU Strap"
+                title = title.replace(/^(Men's|Women's) \/ (Quartz|Digital)/, '$1 $2');
             } else if (parentCategories[categoryKey]) {
                 const childKeys = parentCategories[categoryKey];
                 products = childKeys.flatMap(k => {
@@ -1547,7 +1829,7 @@
                     'multi-function': 'Multi-function Watches',
                     'digital': 'Digital Watches',
                     'Mechanical': 'Mechanical Watches',
-                    'dual-movement': 'Dual-movement Watches',
+                    'dual-movement': 'Analog Sport Watch',
                     'men-quartz': "Men's Quartz Watches",
                     'women-quartz': "Women's Quartz Watches",
                     'kids': "Kids' Watches",
@@ -1558,14 +1840,53 @@
                 title = 'No products';
             }
 
-            // 按上架时间从新到旧排序（未登记日期的历史产品保持原有顺序）
-            products = sortByNewest(products);
+            // ===== 搜索：有关键词时跨全部分类检索型号（分类筛选仍然生效于结果） =====
+            const query = normalizeQuery(currentQuery);
+            if (query) {
+                const hiddenKeys = getHiddenCategoryKeys();
+                products = allProducts.filter(p => {
+                    if (String(p.model).toLowerCase().indexOf(query) === -1) return false;
+                    for (const key in productData) {
+                        if (productData[key].includes(p)) return !hiddenKeys.includes(key);
+                    }
+                    return true;
+                });
+                title = `Search "${currentQuery.trim()}"`;
+                if (!isLoadMore) {
+                    // 搜索时重置分页，避免停留在上一轮的加载数量
+                    currentLoadLimit = currentLoadStep;
+                }
+            }
+
+            // ===== 排序：默认上架时间新到旧，可切换型号 A-Z =====
+            products = sortProducts(products, currentSort);
 
             categoryTitle.textContent = title;
 
-            if (products.length === 0) {
-                grid.innerHTML = '<div class="no-products">No products found in this category.</div>';
+            const totalCount = products.length;
+            if (productCountEl) {
+                productCountEl.innerHTML = totalCount > 0
+                    ? `<strong>${totalCount}</strong> product${totalCount > 1 ? 's' : ''}`
+                    : '';
+            }
+
+            if (totalCount === 0) {
+                grid.innerHTML = '';
+                if (productEmptyEl) {
+                    productEmptyEl.style.display = 'block';
+                    productEmptyEl.textContent = query
+                        ? `No product matches “${currentQuery.trim()}”. Try another model number.`
+                        : 'No products found in this category.';
+                }
+                if (loadStatusEl) loadStatusEl.textContent = '';
+                updateListSchema([]);
                 return;
+            }
+            if (productEmptyEl) productEmptyEl.style.display = 'none';
+
+            // 非搜索状态下同步分类级 SEO 信息
+            if (!query) {
+                updatePageMeta(title, totalCount);
             }
 
             // ★★★ 如果是切换分类（不是加载更多），重置加载计数 ★★★
@@ -1582,11 +1903,17 @@
             displayProducts.forEach((p, index) => {
                 const mainImg = p.images[0];
                 const thumbs = p.images.slice(1);
+                const strap = strapLabelOf(p.model);
+                const movement = movementLabelOf(p.model);
+                // 图片 alt 带上型号 + 表带/机芯，替代原来无意义的 "color 1"
+                const altBase = [p.model, strap, movement, 'SKMEI watch'].filter(Boolean).join(' ');
+
                 const thumbsHtml = thumbs.length > 0 ? `
                     <div class="thumbnails">
                         ${thumbs.map((src, idx) => `
                             <div class="thumb ${idx === 0 ? 'active' : ''}" data-src="${src}">
-                                <img loading="lazy" src="${src}" alt="color ${idx+1}" 
+                                <img loading="lazy" src="${src}" alt="${altBase} — image ${idx + 2}"
+                                     width="44" height="44"
                                      onerror="this.parentElement.style.display='none'" />
                             </div>
                         `).join('')}
@@ -1597,22 +1924,29 @@
                 const fetchPriority = index < 12 ? 'high' : 'low';
 
                 html += `
-                    <div class="product-item" data-images='${JSON.stringify(p.images)}' data-current-index="0">
+                    <div class="product-item" data-images='${JSON.stringify(p.images)}' data-current-index="0" data-model="${p.model}">
                         <div class="image-container">
-                            <button class="arrow-btn left-arrow" onclick="changeProductImage(this, -1)">❮</button>
+                            <button class="arrow-btn left-arrow" onclick="changeProductImage(this, -1)" aria-label="Previous image">❮</button>
                             <div class="main-image">
                                 <img 
                                     loading="lazy" 
                                     src="${mainImg}" 
-                                    alt="${p.model}"
+                                    alt="${altBase} — front view"
+                                    width="750" height="800"
                                     fetchpriority="${fetchPriority}"
                                     decoding="async"
                                 />
                             </div>
-                            <button class="arrow-btn right-arrow" onclick="changeProductImage(this, 1)">❯</button>
+                            <button class="arrow-btn right-arrow" onclick="changeProductImage(this, 1)" aria-label="Next image">❯</button>
                         </div>
                         ${thumbsHtml}
                         <div class="product-name">${p.model}</div>
+                        ${metaChipsHtml(p.model)}
+                        <div class="card-actions">
+                            <button class="btn-inquire" type="button" data-model="${p.model}">
+                                <span class="label-full">Ask price on WhatsApp</span><span class="label-short">Ask price</span>
+                            </button>
+                        </div>
                     </div>
                 `;
             });
@@ -1623,24 +1957,43 @@
                 grid.insertAdjacentHTML('beforeend', html);
             }
 
-            // 动态更新 "Load More" 按钮
-            let oldBtnWrapper = document.getElementById('loadMoreBtnWrapper');
-            if (oldBtnWrapper) oldBtnWrapper.remove();
+            // 列表底部状态 + 滚动自动加载（不支持 IntersectionObserver 时回退为按钮）
+            if (loadStatusEl) {
+                loadStatusEl.textContent = hasMore
+                    ? `Showing ${displayProducts.length} of ${products.length} — scroll for more`
+                    : '';
+            }
 
             if (hasMore) {
-                let btnWrapper = document.createElement('div');
-                btnWrapper.id = 'loadMoreBtnWrapper';
-                btnWrapper.style.cssText = 'text-align: center; margin: 30px 0 10px 0;';
-                btnWrapper.innerHTML = `<button class="btn" id="loadMoreBtn" style="cursor:pointer;">Load More Products (${displayProducts.length} / ${products.length})</button>`;
-                grid.parentElement.appendChild(btnWrapper);
-
-                document.getElementById('loadMoreBtn').addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    this.textContent = 'Loading...';
-                    this.disabled = true;
-                    renderProducts(categoryKey, false, true);
-                });
+                if ('IntersectionObserver' in window) {
+                    const sentinel = document.createElement('div');
+                    sentinel.id = 'loadMoreSentinel';
+                    sentinel.style.cssText = 'height:1px;width:100%;';
+                    grid.parentElement.appendChild(sentinel);
+                    autoLoadObserver = new IntersectionObserver(function (entries) {
+                        if (entries.some(e => e.isIntersecting)) {
+                            if (autoLoadObserver) { autoLoadObserver.disconnect(); autoLoadObserver = null; }
+                            renderProducts(categoryKey, false, true);
+                        }
+                    }, { rootMargin: '600px 0px' });
+                    autoLoadObserver.observe(sentinel);
+                } else {
+                    const btnWrapper = document.createElement('div');
+                    btnWrapper.id = 'loadMoreBtnWrapper';
+                    btnWrapper.style.cssText = 'text-align: center; margin: 30px 0 10px 0;';
+                    btnWrapper.innerHTML = `<button class="btn" id="loadMoreBtn" style="cursor:pointer;">Load More Products (${displayProducts.length} / ${products.length})</button>`;
+                    grid.parentElement.appendChild(btnWrapper);
+                    document.getElementById('loadMoreBtn').addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        this.textContent = 'Loading...';
+                        this.disabled = true;
+                        renderProducts(categoryKey, false, true);
+                    });
+                }
             }
+
+            // 结构化数据：随当前分类/搜索结果更新
+            updateListSchema(products, title);
 
             if (shouldScroll) {
                 const displayEl = document.getElementById('productDisplay');
@@ -1699,6 +2052,17 @@
             if (element) element.classList.add('active');
             currentCategory = categoryKey;
 
+            // ★★★ 分类写入 URL：可分享、可被单独收录 ★★★
+            try { history.replaceState(null, '', buildCategoryUrl(categoryKey)); } catch (e) { }
+
+            // ★★★ 切换分类时清空搜索，避免被旧关键词限制 ★★★
+            if (currentQuery) {
+                currentQuery = '';
+                if (searchInputEl) searchInputEl.value = '';
+                const clearBtn = document.getElementById('productSearchClear');
+                if (clearBtn) clearBtn.style.display = 'none';
+            }
+
             // ★★★ 新增：切换分类时，滚动到产品列表顶部 ★★★
             const productDisplay = document.getElementById('productDisplay');
             if (productDisplay) {
@@ -1755,7 +2119,79 @@
 
             const allItem = document.querySelector('.nav-item[data-category="all"]');
             if (allItem) allItem.classList.add('active');
-            renderProducts('all', false);
+
+            // ★★★ 支持 ?category=xxx 直达某个分类 ★★★
+            const catParam = params.get('category');
+            const initialCategory = (catParam && document.querySelector(`.nav-item[data-category="${catParam}"]`))
+                ? catParam
+                : 'all';
+            currentCategory = initialCategory;
+            if (initialCategory !== 'all') {
+                document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+                const navEl = document.querySelector(`.nav-item[data-category="${initialCategory}"]`);
+                if (navEl) {
+                    navEl.classList.add('active');
+                    const parentUl = navEl.closest('.nav-children');
+                    if (parentUl) parentUl.classList.add('open');
+                }
+            }
+
+            bindToolbar();
+            renderProducts(initialCategory, false);
+        }
+
+        // ========================= 工具条：搜索 / 排序 / 询盘 =========================
+        function bindToolbar() {
+            let searchTimer = null;
+
+            if (searchInputEl) {
+                searchInputEl.addEventListener('input', function () {
+                    const value = this.value;
+                    const clearBtn = document.getElementById('productSearchClear');
+                    if (clearBtn) clearBtn.style.display = value ? 'block' : 'none';
+                    clearTimeout(searchTimer);
+                    searchTimer = setTimeout(function () {
+                        currentQuery = value;
+                        currentLoadLimit = currentLoadStep;
+                        renderProducts(currentCategory, false);
+                    }, 250);
+                });
+                searchInputEl.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') {
+                        this.value = '';
+                        this.dispatchEvent(new Event('input'));
+                    }
+                });
+            }
+
+            const clearBtn = document.getElementById('productSearchClear');
+            if (clearBtn) {
+                clearBtn.addEventListener('click', function () {
+                    if (searchInputEl) { searchInputEl.value = ''; searchInputEl.focus(); }
+                    currentQuery = '';
+                    this.style.display = 'none';
+                    currentLoadLimit = currentLoadStep;
+                    renderProducts(currentCategory, false);
+                });
+            }
+
+            if (sortSelectEl) {
+                sortSelectEl.value = currentSort;
+                sortSelectEl.addEventListener('change', function () {
+                    currentSort = this.value;
+                    currentLoadLimit = currentLoadStep;
+                    renderProducts(currentCategory, false);
+                });
+            }
+
+            // 询盘：事件委托，重新渲染后依然生效
+            grid.addEventListener('click', function (e) {
+                const btn = e.target.closest('.btn-inquire');
+                if (!btn) return;
+                e.stopPropagation();
+                const model = btn.dataset.model;
+                if (model) window.open(waLinkOf(model), '_blank', 'noopener');
+            });
         }
 
         document.addEventListener('DOMContentLoaded', init);
