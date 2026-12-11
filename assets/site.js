@@ -44,6 +44,22 @@
         return STRAP[last] || "";
     }
 
+    // strap category → material name (used when the parameter sheet hasn't been parsed yet)
+    var BAND_MATERIAL = {
+        ss: "Stainless steel",
+        leather: "Leather",
+        silicone: "Silicone",
+        pu: "PU",
+        nylon: "Nylon"
+    };
+
+    function bandMaterialOf(p) {
+        if (!p) return "";
+        var cat = p.c || "";
+        if (cat === "stainless") return "Stainless steel";
+        return BAND_MATERIAL[cat.split("-").pop()] || "";
+    }
+
     function movementOf(p) {
         if (!p) return "";
         var cat = p.c || "";
@@ -152,6 +168,7 @@
         groupKeyOf: groupKeyOf,
         catLabel: catLabel,
         strapOf: strapOf,
+        bandMaterialOf: bandMaterialOf,
         movementOf: movementOf,
         waLink: waLink,
         sortList: sortList,
