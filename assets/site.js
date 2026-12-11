@@ -24,6 +24,20 @@
 
     function catLabel(key) { return C.labels[key] || key; }
 
+    // 型号归一化：允许 "BOXMA2" 与 "SKMEI BOXMA2" 两种写法互相命中
+    function resolveModel(name) {
+        if (!name) return null;
+        var n = String(name).trim();
+        if (byModel[n]) return byModel[n];
+        var alt = /^skmei\s+/i.test(n) ? n.replace(/^skmei\s+/i, "") : "SKMEI " + n;
+        if (byModel[alt]) return byModel[alt];
+        var lower = alt.toLowerCase();
+        for (var k in byModel) {
+            if (k.toLowerCase() === lower) return byModel[k];
+        }
+        return null;
+    }
+
     // resolve the top-level group key for any category key (parent or child)
     function groupKeyOf(cat) {
         for (var i = 0; i < C.groups.length; i++) {
@@ -111,6 +125,7 @@
         var strap = strapOf(p);
         var move = movementOf(p);
         var tags = [];
+        if (p.c === "Box") tags.push('<span class="tag">Packaging</span>');
         if (strap) tags.push('<span class="tag">' + strap + "</span>");
         if (move) tags.push('<span class="tag">' + move + "</span>");
         if (isNew(p) && !opts.noNew) tags.push('<span class="tag" style="border-color:rgba(201,162,39,.5);color:#E4C77B">New</span>');
@@ -164,6 +179,7 @@
     window.SKMEIUtil = {
         data: C,
         byModel: function (m) { return byModel[m] || null; },
+        resolveModel: resolveModel,
         groupOf: function (key) { return byKey[key] || null; },
         groupKeyOf: groupKeyOf,
         catLabel: catLabel,
