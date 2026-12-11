@@ -216,7 +216,7 @@
         ['Case material', spec.case],
         ['Dial size (case)', spec.size],
         ['Case thickness', spec.thick],
-        ['Strap material', strap],
+        ['Strap material', spec.band || strap],
         ['Strap width', spec.bandW],
         ['Watch length', spec.length],
         ['Weight', spec.weight],
@@ -341,7 +341,7 @@
     /* ---------- structured data ---------- */
     var props = [
         ['Case material', spec.case], ['Dial size', spec.size], ['Case thickness', spec.thick],
-        ['Strap material', strap], ['Strap width', spec.bandW], ['Weight', spec.weight],
+        ['Strap material', spec.band || strap], ['Strap width', spec.bandW], ['Weight', spec.weight],
         ['Movement', movement], ['Crystal', spec.crystal], ['Water resistance', spec.wr],
         ['Functions', spec.func]
     ].filter(function (p) { return p[1]; }).map(function (p) {
