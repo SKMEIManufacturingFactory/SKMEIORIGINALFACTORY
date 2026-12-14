@@ -78,7 +78,7 @@
             <div class="moq-card">
                 <div class="moq-row"><span>In-stock MOQ</span><b>20 pcs</b></div>
                 <div class="moq-row"><span>Custom order MOQ</span><b>200–500 pcs / colour</b></div>
-                <div class="moq-row"><span>Customisation</span><b style="font-size:15px;font-family:inherit">Logo · Dial · Strap · Packaging</b></div>
+                <div class="moq-row"><span>Customisation</span><b id="customLine" style="font-size:15px;font-family:inherit">Logo · Dial · Strap · Packaging</b></div>
             </div>
 
             <div class="pdp-actions">
@@ -349,6 +349,11 @@
     document.getElementById('mailBtn').href = 'mailto:bk03@skmei.com?subject=' +
         encodeURIComponent('Enquiry: ' + model) + '&body=' +
         encodeURIComponent('Hello SKMEI,\n\nI am interested in ' + model + '.\nPlease send me the price, MOQ and available colours.\n\n' + pageUrl + '\n');
+
+    if (isBox) {
+        var customEl = document.getElementById('customLine');
+        if (customEl) customEl.textContent = 'Box size · Colour · Print · Inner tray';
+    }
 
     document.getElementById('pdp').style.display = '';
     document.getElementById('backToCat').href = 'products.html?category=' + product.c;
