@@ -246,13 +246,12 @@
     ];
 
     var html = "";
-    var pending = [];
+    var hidden = [];
     rows.forEach(function (r) {
         if (r[1]) {
             html += "<tr><th>" + r[0] + "</th><td>" + r[1] + "</td></tr>";
         } else {
-            pending.push(r[0]);
-            html += "<tr><th>" + r[0] + '</th><td class="pending">On request</td></tr>';
+            hidden.push(r[0]);   // 图片上没有的字段：整行隐藏，不占位
         }
     });
     document.getElementById("specBody").innerHTML = html;
@@ -261,9 +260,9 @@
     if (isBox) {
         noteEl.innerHTML = 'Box size, material and print options are quoted per project. ' +
             '<a href="' + U.waLink(model) + '" target="_blank" rel="noopener">Ask for the packaging spec</a> with your artwork and quantity.';
-    } else if (pending.length) {
-        noteEl.innerHTML = "Pending confirmation: " + pending.join(", ") +
-            '. <a href="' + U.waLink(model) + '" target="_blank" rel="noopener">Ask for the full spec sheet</a> \u2014 we confirm these values with the factory before quoting.';
+    } else if (hidden.length) {
+        noteEl.innerHTML = 'Some measurements are confirmed per order. ' +
+            '<a href="' + U.waLink(model) + '" target="_blank" rel="noopener">Ask for the full spec sheet</a>.';
     } else {
         noteEl.innerHTML = "Specifications taken from the factory parameter sheet for this model.";
     }
