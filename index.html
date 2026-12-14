@@ -122,7 +122,7 @@
     <div class="carousel-dots" id="carDots"></div>
 </section>
 
-<section class="section section-alt" id="film">
+<section class="section" id="film">
     <div class="wrap">
         <div class="section-head">
             <div>
@@ -142,20 +142,6 @@
             </button>
         </div>
         <p class="film-meta">4:41 · loads only when you press play</p>
-    </div>
-</section>
-
-<section class="section" id="categories">
-    <div class="wrap">
-        <div class="section-head">
-            <div>
-                <span class="eyebrow">Catalogue</span>
-                <h2 class="serif">Find your category</h2>
-                <p class="lead" style="margin-top:10px">Eleven product families, each with its own case, dial and strap library.</p>
-            </div>
-            <a class="btn btn-ghost btn-sm" href="products.html">View all products</a>
-        </div>
-        <div class="grid-cats" id="catGrid"></div>
     </div>
 </section>
 
@@ -242,6 +228,10 @@
             <figure>
                 <img src="images_webp/company/expo-5.webp" alt="SKMEI booth at an international watch trade show — Trade show · 2023 · booth 3F31–3F34" loading="lazy" width="1500" height="1125" />
                 <figcaption>Trade show · 2023 · booth 3F31–3F34</figcaption>
+            </figure>
+            <figure>
+                <img src="images_webp/company/expo-6.webp" alt="SKMEI booth team with international buyers at a Shenzhen watch trade show — booth 3F31–3F34, 2024" loading="lazy" width="1500" height="1125" />
+                <figcaption>Shenzhen · 2024 · booth 3F31–3F34</figcaption>
             </figure></div>
     </div>
 </section>
@@ -380,24 +370,6 @@
     /* hero counter */
     var s = document.getElementById('statModels');
     if (s) s.textContent = C.products.length;
-
-    /* category tiles */
-    var counts = {};
-    C.products.forEach(function (p) { counts[p.c] = (counts[p.c] || 0) + 1; });
-    C.groups.forEach(function (g) {
-        counts[g.key] = g.children.length
-            ? g.children.reduce(function (s, c) { return s + (counts[c.key] || 0); }, 0)
-            : (counts[g.key] || 0);
-    });
-    document.getElementById('catGrid').innerHTML = C.groups.map(function (g) {
-        var n = counts[g.key] || 0;
-        if (!n) return '';
-        return '<a class="cat-tile" href="products.html?category=' + g.key + '">' +
-            '<em>' + n + ' models</em>' +
-            '<b>' + g.label + '</b>' +
-            '<span>' + (g.children.length ? g.children.map(function (c) { return c.label; }).join(' · ') : 'Single family') + '</span>' +
-            '</a>';
-    }).join('');
 
     /* newest products */
     var newest = U.sortList(C.products, 'newest').slice(0, 12);
