@@ -2,6 +2,7 @@
    Rows marked verified were checked line by line against the factory parameter sheet;
    the rest come from an automated OCR pass and should be confirmed before quoting. */
 window.SKMEI_SPECS = {
+  "SKMEI 1231": {"case":"PC","size":"47 × 50 mm","thick":"14 mm","band":"PU","length":"253 mm","movement":"Digital","wr":"50 m","func":"Compass, World time, 3 alarms, Calendar, Week, Summer time, 12/24h, Stopwatch, Countdown, EL backlight"},
   "SKMEI 1283": {"case":"ABS + TPU","thick":"18 mm","band":"ABS","bandW":"30 mm","length":"260 mm","movement":"Digital","crystal":"Resin","func":"Time, Date, Week, Alarm, Backlight","buckle":"Stainless steel"},
   "SKMEI 1311": {"case":"Zinc alloy","size":"31 × 40 mm","thick":"8 mm","band":"Stainless steel","bandW":"12 mm","weight":"58 g","movement":"Quartz","crystal":"Glass","wr":"30 m","func":"Time","buckle":"Stainless steel"},
   "SKMEI 1335": {"case":"ABS","size":"43 mm × 45 mm","thick":"13 mm","band":"Stainless steel","movement":"Digital","crystal":"Resin","wr":"50 m","func":"Time","buckle":"Stainless steel"},
@@ -226,6 +227,7 @@ window.SKMEI_SPECS = {
   "SKMEI 2484": {"case":"Stainless steel","size":"39 mm × 44 mm","thick":"12.2 mm","bandW":"20 mm","length":"250 mm","weight":"30.2 g","movement":"Quartz","crystal":"Resin","wr":"30 m"},
   "SKMEI 2485": {"case":"ABS + Stainless steel","size":"50.2 mm × 50.2 mm","thick":"13.9 mm","band":"Stainless steel","bandW":"24 mm","length":"260 mm","weight":"66.3 g","movement":"Digital","crystal":"Resin","wr":"50 m","func":"Time, Date, Week, Backlight"},
   "SKMEI 2486": {"case":"ABS + Stainless steel","size":"50 mm × 52.2 mm","thick":"15.2 mm","band":"Stainless steel","bandW":"24 mm","length":"265 mm","weight":"69.4 g","movement":"Digital","crystal":"Resin","func":"Time, Date, Week, Backlight"},
+  "SKMEI 2487": {"case":"ABS","size":"50.7 × 51 mm","thick":"16.7 mm","band":"Silicone","bandW":"23.3 mm","length":"250 mm","weight":"59 g","movement":"Digital","crystal":"Resin","wr":"50 m","func":"2nd time, Chrono, Alarm, Date, Week, LED light, 12/24h","buckle":"Stainless steel"},
   "SKMEI 2488": {"case":"Stainless steel","size":"42 mm × 48.7 mm","thick":"13.2 mm","bandW":"21.7 mm","length":"255 mm","weight":"56.8 g","movement":"Digital","crystal":"Glass","wr":"50 m","func":"Time, Date, Week, Alarm, Backlight"},
   "SKMEI 2489": {"case":"Stainless steel","size":"43 mm × 43 mm","thick":"13.2 mm","bandW":"27 mm","length":"255 mm","weight":"51.6 g","movement":"Digital","crystal":"Glass","wr":"50 m","func":"Time, Date, Week, Alarm, Backlight"},
   "SKMEI 2490": {"case":"Zinc alloy","size":"43.7 mm × 49.5 mm","thick":"11.6 mm","band":"Leather","bandW":"22 mm","length":"260 mm","weight":"56.7 g","movement":"Quartz","crystal":"Glass","wr":"30 m","func":"Time, Date","buckle":"Stainless steel"},
@@ -482,5 +484,6 @@ window.SKMEI_SPECS = {
   "SKMEI 1155b": {"case":"ABS + TPU","thick":"17 mm","band":"ABS","bandW":"30 mm","length":"260 mm","weight":"86.3 g","movement":"Digital","crystal":"Resin","func":"Time, Date, Week, Alarm, Backlight","buckle":"Stainless steel"},
   "SKMEI 1328B": {"case":"ABS","thick":"10 mm","band":"Stainless steel","bandW":"15 mm","weight":"44 g","movement":"Digital","crystal":"Resin","wr":"30 m","func":"Time, Date, Week, Alarm, Backlight","buckle":"Stainless steel"},
   "SKMEI 9268/9264": {"case":"Zinc alloy","size":"41 mm × 49 mm","thick":"14 mm","band":"Stainless steel","bandW":"20.7 mm","length":"230 mm","weight":"122 g","movement":"Quartz","crystal":"Glass","wr":"30 m","func":"Time, Date, Week","buckle":"Stainless steel"},
+  "SKMEI 9369/9370": {"case":"Zinc alloy","size":"41 × 49 mm / 28.1 × 45.3 mm","thick":"14 / 11.3 mm","band":"Stainless steel","bandW":"20.7 / 13.8 mm","length":"210 / 190 mm","weight":"122 / 56.1 g","movement":"Quartz","crystal":"Glass","wr":"30 m","func":"Time, Date, Week","buckle":"Stainless steel"},
   "SKMEI Q2538/Q2539": {"case":"Stainless steel","size":"40 mm × 40 mm","thick":"10.6 mm","band":"Stainless steel","bandW":"21.7 mm","length":"220 mm","movement":"Quartz","crystal":"Sapphire","wr":"30 m","func":"Time","buckle":"Stainless steel"},
 };
