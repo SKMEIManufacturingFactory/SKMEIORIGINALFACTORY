@@ -159,7 +159,8 @@
     var SPECS = window.SKMEI_SPECS || {};
     var params = new URLSearchParams(window.location.search);
     var model = (params.get('model') || '').trim();
-    var product = U.byModel(model);
+    var product = U.resolveModel(model);
+    if (product) model = product.m;
 
     document.getElementById('notFound').style.display = product ? 'none' : 'block';
     if (!product) {
@@ -170,6 +171,7 @@
     var spec = SPECS[model] || {};
     var catLabel = U.catLabel(product.c);
     var groupOfProduct = U.groupOf(U.groupKeyOf(product.c));
+    var isBox = product.c === 'Box';
     var strap = U.strapOf(product) || spec.band;
     var movement = spec.movement || U.movementOf(product);
     var images = product.i.slice();
@@ -195,19 +197,22 @@
     document.getElementById('catEyebrow').textContent =
         (groupOfProduct && groupOfProduct.children.length) ? groupOfProduct.label + ' · ' + catLabel : catLabel;
     document.getElementById('modelName').textContent = model;
-    document.getElementById('modelSub').textContent =
-        [movement, strap].filter(Boolean).join(' · ') + ' · OEM / ODM available';
+    document.getElementById('modelSub').textContent = isBox
+        ? 'Packaging · custom print and logo available'
+        : [movement, strap].filter(Boolean).join(' · ') + ' · OEM / ODM available';
 
     var tags = [];
+    if (isBox) tags.push('<span class="tag">Packaging</span>');
     if (strap) tags.push('<span class="tag">' + strap + '</span>');
     if (movement) tags.push('<span class="tag">' + movement + '</span>');
     if (spec.crystal) tags.push('<span class="tag">' + spec.crystal + ' crystal</span>');
     if (spec.wr) tags.push('<span class="tag">WR ' + spec.wr + '</span>');
     document.getElementById('modelTags').innerHTML = tags.join('');
 
-    document.getElementById('modelDesc').textContent =
-        'Factory-direct ' + model + ' with ' + (strap ? strap.toLowerCase() : 'multiple strap options') +
-        '. Supports custom logo printing, dial design, strap colour and gift-box packaging. In-stock orders start at 20 pcs; custom production runs from 200 pcs per colour.';
+    document.getElementById('modelDesc').textContent = isBox
+        ? 'Factory-direct ' + model + ' packaging, produced alongside our watches. Custom box size, colour, foil or screen printing and inner tray are quoted per project.'
+        : 'Factory-direct ' + model + ' with ' + (strap ? strap.toLowerCase() : 'multiple strap options') +
+          '. Supports custom logo printing, dial design, strap colour and gift-box packaging. In-stock orders start at 20 pcs; custom production runs from 200 pcs per colour.';
 
     /* ---------- spec table ---------- */
     // 表壳尺寸：优先 size（宽×长），否则由 caseW / caseL 组合
@@ -221,7 +226,10 @@
         bandSize = [spec.bandW, spec.length].filter(Boolean).join(" \u00d7 ");
     }
 
-    var rows = [
+    var rows = isBox ? [
+        ["Model", spec.model || String(model).replace(/^SKMEI\s*/i, "")],
+        ["Type", "Packaging box"]
+    ] : [
         ["Model", spec.model || String(model).replace(/^SKMEI\s*/i, "")],
         ["Case size", caseSize],
         ["Case thickness", spec.thick],
@@ -250,7 +258,10 @@
     document.getElementById("specBody").innerHTML = html;
 
     var noteEl = document.getElementById("specNote");
-    if (pending.length) {
+    if (isBox) {
+        noteEl.innerHTML = 'Box size, material and print options are quoted per project. ' +
+            '<a href="' + U.waLink(model) + '" target="_blank" rel="noopener">Ask for the packaging spec</a> with your artwork and quantity.';
+    } else if (pending.length) {
         noteEl.innerHTML = "Pending confirmation: " + pending.join(", ") +
             '. <a href="' + U.waLink(model) + '" target="_blank" rel="noopener">Ask for the full spec sheet</a> \u2014 we confirm these values with the factory before quoting.';
     } else {
@@ -262,7 +273,8 @@
     var thumbs = document.getElementById('thumbs');
 
     function altOf(i) {
-        var parts = [model, strap, movement, 'SKMEI watch', 'image ' + (i + 1)];
+        var parts = isBox ? [model, 'SKMEI packaging box', 'image ' + (i + 1)]
+                          : [model, strap, movement, 'SKMEI watch', 'image ' + (i + 1)];
         return parts.filter(Boolean).join(' ');
     }
 
@@ -342,7 +354,9 @@
     document.getElementById('backToCat').href = 'products.html?category=' + product.c;
 
     /* ---------- SEO ---------- */
-    var title = model + ' — ' + [strap, movement].filter(Boolean).join(' · ') + ' | SKMEI Watch Factory';
+    var title = isBox
+        ? model + ' — Packaging | SKMEI Watch Factory'
+        : model + ' — ' + [strap, movement].filter(Boolean).join(' · ') + ' | SKMEI Watch Factory';
     document.title = title;
     var desc = model + ': ' + [spec.case ? spec.case + ' case' : null, spec.size, strap, spec.weight]
         .filter(Boolean).join(', ') + '. In-stock MOQ 20 pcs, custom MOQ 200-500 pcs per colour.';
