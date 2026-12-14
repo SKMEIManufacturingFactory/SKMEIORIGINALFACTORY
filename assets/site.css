@@ -597,3 +597,100 @@ select.sort {
     .spec-table th { width: 48%; padding: 10px 14px; }
     .spec-table td { padding: 10px 14px; }
 }
+
+/* ================= hero carousel ================= */
+.hero-carousel {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line-soft);
+    background:
+        radial-gradient(900px 420px at 78% 10%, rgba(201, 162, 39, 0.16), transparent 62%),
+        radial-gradient(700px 380px at 6% 90%, rgba(201, 162, 39, 0.07), transparent 60%),
+        var(--ink);
+}
+.slides { display: grid; }
+.slide {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: 1.02fr 1fr;
+    gap: 52px;
+    align-items: center;
+    padding: 66px 0 84px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(26px);
+    transition: opacity .55s ease, transform .55s ease, visibility .55s;
+}
+.slide.active { opacity: 1; visibility: visible; transform: none; }
+.slide h1 { font-size: clamp(30px, 3.6vw, 54px); margin-bottom: 16px; }
+.slide h1 em { font-style: normal; color: var(--gold-2); }
+.slide .spec-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 24px; }
+.slide .spec-chips span {
+    font-size: 12px; padding: 7px 11px; border-radius: 999px;
+    border: 1px solid var(--line); background: rgba(255,255,255,.04); color: #C9D1DA;
+}
+.slide .hero-actions { margin-top: 6px; }
+.slide-visual { position: relative; }
+.slide-visual .hero-frame { padding: 12px; }
+.slide-visual .tile-img { aspect-ratio: 1 / 1; }
+.carousel-dots {
+    position: absolute; left: 0; right: 0; bottom: 22px;
+    display: flex; justify-content: center; gap: 10px; z-index: 5;
+}
+.carousel-dots button {
+    width: 30px; height: 3px; border: 0; border-radius: 3px; padding: 0;
+    background: rgba(255,255,255,.22); cursor: pointer; transition: background .2s, transform .2s;
+}
+.carousel-dots button.on { background: var(--gold-2); transform: scaleY(1.6); }
+.carousel-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 42px; height: 42px; border-radius: 50%;
+    border: 1px solid var(--line); background: rgba(10,12,15,.55); color: #E7ECF2;
+    font-size: 15px; cursor: pointer; z-index: 5; transition: background .2s, border-color .2s;
+}
+.carousel-arrow:hover { background: rgba(201,162,39,.22); border-color: rgba(201,162,39,.5); }
+.carousel-arrow.prev { left: 10px; }
+.carousel-arrow.next { right: 10px; }
+
+/* ================= film ================= */
+.film-wrap { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #000; }
+.film-wrap video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.film-poster {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    border: 0; padding: 0; cursor: pointer; background: #000; display: block;
+}
+.film-poster img { width: 100%; height: 100%; object-fit: cover; opacity: .82; transition: opacity .3s, transform .5s; }
+.film-poster:hover img { opacity: .95; transform: scale(1.015); }
+.film-play {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 78px; height: 78px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-2));
+    color: #14100A; font-size: 26px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 14px 40px rgba(0,0,0,.55); padding-left: 4px;
+}
+.film-meta { font-size: 12.5px; color: #7C8794; margin-top: 12px; }
+
+/* ================= photo galleries ================= */
+.grid-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.grid-gallery figure {
+    position: relative; margin: 0; border-radius: var(--radius-sm); overflow: hidden;
+    border: 1px solid var(--line); background: var(--tile);
+}
+.grid-gallery img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform .5s ease; }
+.grid-gallery figure:hover img { transform: scale(1.04); }
+.grid-gallery figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 22px 14px 10px; font-size: 12px; color: #E9EDF2;
+    background: linear-gradient(180deg, transparent, rgba(6,8,10,.82));
+}
+
+@media (max-width: 1080px) {
+    .slide { grid-template-columns: 1fr; gap: 30px; padding: 44px 0 66px; }
+    .slide-visual { order: -1; }
+    .carousel-arrow { display: none; }
+}
+@media (max-width: 600px) {
+    .grid-gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .slide .spec-chips span { font-size: 11px; padding: 6px 9px; }
+    .film-play { width: 60px; height: 60px; font-size: 20px; }
+}
