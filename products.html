@@ -75,7 +75,14 @@
 
 <div class="catalog-layout wrap">
     <aside class="sidebar" id="sidebar" aria-label="Product categories">
-        <h3>Product categories</h3>
+        <h3 class="sidebar-head">
+            <span class="sidebar-label">Product categories</span>
+            <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-expanded="false" aria-controls="navList">
+                <span class="sidebar-toggle-label">Categories</span>
+                <span class="sidebar-toggle-value" id="sidebarCurrent">All Types</span>
+                <span class="sidebar-toggle-chev" aria-hidden="true">▾</span>
+            </button>
+        </h3>
         <div id="navList"></div>
     </aside>
 
@@ -84,7 +91,7 @@
             <div class="search-wrap">
                 <span class="ico">🔍</span>
                 <input id="searchInput" type="text" autocomplete="off" spellcheck="false"
-                       placeholder="Search model — e.g. 2711, 9403, M035" aria-label="Search by model number" />
+                       placeholder="Search model — e.g. 2711, M035" aria-label="Search by model number" />
                 <button class="clear" id="searchClear" type="button" aria-label="Clear search">✕</button>
             </div>
             <div class="toolbar-right">
@@ -172,6 +179,9 @@
     var sortSelect = document.getElementById('sortSelect');
     var pageTitle = document.getElementById('pageTitle');
     var pageLead = document.getElementById('pageLead');
+    var sidebar = document.getElementById('sidebar');
+    var sidebarToggle = document.getElementById('sidebarToggle');
+    var sidebarCurrent = document.getElementById('sidebarCurrent');
 
     var state = { cat: 'all', q: '', sort: 'newest', limit: STEP, rendered: 0 };
     var observer = null;
@@ -218,12 +228,31 @@
             html += '</div>';
         });
         navList.innerHTML = html;
+        if (sidebarCurrent) {
+            sidebarCurrent.textContent = state.cat === 'all' ? 'All Types' : U.catLabel(state.cat);
+        }
     }
+
+    function setSidebar(open) {
+        if (!sidebar) return;
+        sidebar.classList.toggle('open', open);
+        if (sidebarToggle) sidebarToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    if (sidebarToggle) {
+        sidebarToggle.addEventListener('click', function () {
+            setSidebar(!sidebar.classList.contains('open'));
+        });
+    }
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && sidebar && sidebar.classList.contains('open')) setSidebar(false);
+    });
 
     navList.addEventListener('click', function (e) {
         var item = e.target.closest('[data-cat]');
         if (!item) return;
         setCategory(item.getAttribute('data-cat'));
+        setSidebar(false);
         if (window.innerWidth <= 860) window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
